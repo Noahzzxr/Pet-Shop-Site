@@ -34,26 +34,26 @@ export default function Contact() {
     try {
       await createContact.mutateAsync(data);
       toast({
-        title: "Message Sent!",
-        description: "We'll get back to you shortly.",
+        title: "Mensagem Enviada!",
+        description: "Retornaremos em breve.",
       });
       form.reset();
     } catch (error) {
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
+        title: "Erro",
+        description: "Falha ao enviar mensagem. Tente novamente.",
         variant: "destructive",
       });
     }
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-background">
       {/* Header */}
       <div className="bg-primary/5 py-20 text-center">
-        <h1 className="font-display font-bold text-4xl lg:text-5xl mb-4">Get in Touch</h1>
+        <h1 className="font-display font-bold text-4xl lg:text-5xl mb-4">Entre em Contato</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto px-4">
-          Have questions about our products or services? We're here to help!
+          Tem perguntas sobre nossos produtos ou serviços? Estamos aqui para ajudar!
         </p>
       </div>
 
@@ -67,15 +67,15 @@ export default function Contact() {
             className="space-y-12"
           >
             <div>
-              <h2 className="font-display font-bold text-2xl mb-6 text-primary">Contact Info</h2>
+              <h2 className="font-display font-bold text-2xl mb-6 text-primary">Informações de Contato</h2>
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="bg-primary/10 p-3 rounded-lg text-primary">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold">Address</h3>
-                    <p className="text-muted-foreground">123 Pet Lane, Animal City, PC 12345</p>
+                    <h3 className="font-bold">Endereço</h3>
+                    <p className="text-muted-foreground">Rua dos Pets, 123, Cidade Animal</p>
                   </div>
                 </div>
                 
@@ -84,8 +84,8 @@ export default function Contact() {
                     <Phone className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold">Phone</h3>
-                    <p className="text-muted-foreground">(555) 123-4567</p>
+                    <h3 className="font-bold">Telefone</h3>
+                    <p className="text-muted-foreground">(11) 1234-5678</p>
                   </div>
                 </div>
 
@@ -95,7 +95,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold">Email</h3>
-                    <p className="text-muted-foreground">hello@petshop.com</p>
+                    <p className="text-muted-foreground">ola@orelha.com.br</p>
                   </div>
                 </div>
                 
@@ -104,24 +104,24 @@ export default function Contact() {
                     <Clock className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold">Hours</h3>
-                    <p className="text-muted-foreground">Mon-Fri: 9am - 6pm</p>
-                    <p className="text-muted-foreground">Sat: 10am - 4pm</p>
-                    <p className="text-muted-foreground">Sun: Closed</p>
+                    <h3 className="font-bold">Horário</h3>
+                    <p className="text-muted-foreground">Seg-Sex: 9h - 18h</p>
+                    <p className="text-muted-foreground">Sáb: 10h - 16h</p>
+                    <p className="text-muted-foreground">Dom: Fechado</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl overflow-hidden h-64 bg-muted">
+            <div className="rounded-3xl overflow-hidden h-64 bg-muted border">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.9851306!3d40.748817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975!2d-46.658!3d-23.561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzM5LjYiUyA0NsKwMzknMjguOCJX!5e0!3m2!1spt-BR!2sbr!4v1620000000000" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
                 allowFullScreen={false} 
                 loading="lazy"
-                title="map"
+                title="mapa"
               ></iframe>
             </div>
           </motion.div>
@@ -131,9 +131,9 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-white p-8 lg:p-10 rounded-3xl shadow-xl border border-border/50"
+            className="bg-white dark:bg-card p-8 lg:p-10 rounded-3xl shadow-xl border border-border/50"
           >
-            <h2 className="font-display font-bold text-2xl mb-6">Send us a message</h2>
+            <h2 className="font-display font-bold text-2xl mb-6">Envie uma mensagem</h2>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -141,9 +141,9 @@ export default function Contact() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>Nome</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your Name" {...field} className="rounded-xl h-12" />
+                        <Input placeholder="Seu Nome" {...field} className="rounded-xl h-12" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -156,7 +156,7 @@ export default function Contact() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="your@email.com" {...field} className="rounded-xl h-12" />
+                        <Input placeholder="seu@email.com" {...field} className="rounded-xl h-12" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -167,10 +167,10 @@ export default function Contact() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message</FormLabel>
+                      <FormLabel>Mensagem</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="How can we help you?" 
+                          placeholder="Como podemos ajudar você?" 
                           className="min-h-[150px] rounded-xl resize-none p-4" 
                           {...field} 
                         />
@@ -186,10 +186,10 @@ export default function Contact() {
                 >
                   {createContact.isPending ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...
                     </>
                   ) : (
-                    "Send Message"
+                    "Enviar Mensagem"
                   )}
                 </Button>
               </form>

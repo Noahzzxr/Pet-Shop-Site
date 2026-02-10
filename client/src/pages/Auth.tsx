@@ -54,11 +54,11 @@ export default function Auth() {
   const onLogin = async (data: z.infer<typeof loginSchema>) => {
     try {
       await login(data);
-      toast({ title: "Welcome back!", description: "Successfully logged in." });
+      toast({ title: "Bem-vindo de volta!", description: "Login realizado com sucesso." });
       setLocation("/");
     } catch (error: any) {
       toast({
-        title: "Login Failed",
+        title: "Falha no Login",
         description: error.message,
         variant: "destructive",
       });
@@ -68,11 +68,11 @@ export default function Auth() {
   const onRegister = async (data: InsertUser) => {
     try {
       await register(data);
-      toast({ title: "Account created!", description: "Welcome to PetShop." });
+      toast({ title: "Conta criada!", description: "Bem-vindo à Orelha." });
       setLocation("/");
     } catch (error: any) {
       toast({
-        title: "Registration Failed",
+        title: "Falha no Registro",
         description: error.message,
         variant: "destructive",
       });
@@ -83,14 +83,14 @@ export default function Auth() {
     <div className="min-h-screen flex items-center justify-center bg-secondary/30 p-4">
       <Card className="w-full max-w-md shadow-xl border-border/50">
         <CardHeader className="text-center pb-2">
-          <CardTitle className="font-display text-3xl">Welcome</CardTitle>
-          <CardDescription>Sign in or create an account to continue</CardDescription>
+          <CardTitle className="font-display text-3xl">Bem-vindo</CardTitle>
+          <CardDescription>Entre ou crie uma conta para continuar</CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="login">Login</TabsTrigger>
-              <TabsTrigger value="register">Register</TabsTrigger>
+              <TabsTrigger value="login">Entrar</TabsTrigger>
+              <TabsTrigger value="register">Cadastrar</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
@@ -101,9 +101,9 @@ export default function Auth() {
                     name="username"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email</FormLabel>
+                        <FormLabel>E-mail</FormLabel>
                         <FormControl>
-                          <Input placeholder="email@example.com" {...field} className="rounded-xl" />
+                          <Input placeholder="email@exemplo.com" {...field} className="rounded-xl" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -114,7 +114,7 @@ export default function Auth() {
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Password</FormLabel>
+                        <FormLabel>Senha</FormLabel>
                         <FormControl>
                           <Input type="password" placeholder="••••••" {...field} className="rounded-xl" />
                         </FormControl>
@@ -128,12 +128,12 @@ export default function Auth() {
                     disabled={isLoggingIn}
                   >
                     {isLoggingIn && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Sign In
+                    Entrar
                   </Button>
                 </form>
               </Form>
               <div className="mt-4 text-center text-sm text-muted-foreground">
-                <p>Admin demo: admin@petshop.com / admin123</p>
+                <p>Demo Admin: admin@petshop.com / admin123</p>
               </div>
             </TabsContent>
 
@@ -145,9 +145,9 @@ export default function Auth() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel>Nome Completo</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} className="rounded-xl" />
+                          <Input placeholder="Seu Nome" {...field} className="rounded-xl" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -158,9 +158,9 @@ export default function Auth() {
                     name="username"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email</FormLabel>
+                        <FormLabel>E-mail</FormLabel>
                         <FormControl>
-                          <Input placeholder="email@example.com" {...field} className="rounded-xl" />
+                          <Input placeholder="email@exemplo.com" {...field} className="rounded-xl" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -171,7 +171,7 @@ export default function Auth() {
                     name="password"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Password</FormLabel>
+                        <FormLabel>Senha</FormLabel>
                         <FormControl>
                           <Input type="password" placeholder="••••••" {...field} className="rounded-xl" />
                         </FormControl>
@@ -185,7 +185,7 @@ export default function Auth() {
                     disabled={isRegistering}
                   >
                     {isRegistering && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Create Account
+                    Criar Conta
                   </Button>
                 </form>
               </Form>

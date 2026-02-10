@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 
-const categories = ["All", "Ração", "Brinquedos", "Higiene", "Acessórios"];
+const categories = ["Todos", "Ração", "Brinquedos", "Higiene", "Acessórios"];
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("Todos");
   const { data: products, isLoading } = useProducts(
-    activeCategory === "All" ? undefined : activeCategory
+    activeCategory === "Todos" ? undefined : activeCategory
   );
 
   return (
@@ -18,9 +18,9 @@ export default function Products() {
       <div className="container px-4 mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div>
-            <h1 className="font-display font-bold text-4xl mb-3">Our Products</h1>
+            <h1 className="font-display font-bold text-4xl mb-3">Nossos Produtos</h1>
             <p className="text-muted-foreground text-lg">
-              Everything your pet needs, delivered to your door.
+              Tudo o que seu pet precisa, entregue na sua porta.
             </p>
           </div>
           
@@ -49,7 +49,7 @@ export default function Products() {
             ))}
             {products?.length === 0 && (
               <div className="col-span-full text-center py-20 text-muted-foreground">
-                No products found in this category.
+                Nenhum produto encontrado nesta categoria.
               </div>
             )}
           </div>

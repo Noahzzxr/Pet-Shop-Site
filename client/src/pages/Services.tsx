@@ -11,9 +11,9 @@ export default function Services() {
     <div className="min-h-screen py-12 bg-secondary/20">
       <div className="container px-4 mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="font-display font-bold text-4xl mb-4">Professional Services</h1>
+          <h1 className="font-display font-bold text-4xl mb-4">Serviços Profissionais</h1>
           <p className="text-lg text-muted-foreground">
-            From grooming to veterinary care, we provide top-tier services to keep your pets happy and healthy.
+            De banho e tosa a cuidados veterinários, oferecemos serviços de alto nível para manter seus pets felizes e saudáveis.
           </p>
         </div>
 
@@ -49,8 +49,8 @@ export default function Services() {
                     </div>
                     <div className="space-y-4">
                       <div className="flex justify-between items-center text-lg font-bold">
-                        <span>Starting at</span>
-                        <span className="text-primary">${Number(service.price).toFixed(2)}</span>
+                        <span>A partir de</span>
+                        <span className="text-primary">R${Number(service.price).toFixed(2)}</span>
                       </div>
                       <ServiceModal service={service} />
                     </div>

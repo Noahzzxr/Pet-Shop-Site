@@ -19,8 +19,8 @@ export default function Cart() {
   const handleCheckout = async () => {
     if (!user) {
       toast({
-        title: "Login Required",
-        description: "Please login to complete your purchase.",
+        title: "Login Necessário",
+        description: "Por favor, faça login para completar sua compra.",
         variant: "destructive",
       });
       setLocation("/auth");
@@ -38,14 +38,14 @@ export default function Cart() {
       
       clearCart();
       toast({
-        title: "Order Placed!",
-        description: "Thank you for your purchase.",
+        title: "Pedido Realizado!",
+        description: "Obrigado por sua compra.",
       });
       setLocation("/");
     } catch (error) {
       toast({
-        title: "Checkout Failed",
-        description: "Something went wrong. Please try again.",
+        title: "Falha no Checkout",
+        description: "Algo deu errado. Tente novamente.",
         variant: "destructive",
       });
     }
@@ -57,13 +57,13 @@ export default function Cart() {
         <div className="bg-secondary/30 p-8 rounded-full mb-6">
           <ShoppingBag className="w-16 h-16 text-primary/50" />
         </div>
-        <h1 className="font-display font-bold text-3xl mb-4">Your cart is empty</h1>
+        <h1 className="font-display font-bold text-3xl mb-4">Seu carrinho está vazio</h1>
         <p className="text-muted-foreground mb-8 max-w-md">
-          Looks like you haven't added any treats for your furry friend yet.
+          Parece que você ainda não adicionou nenhum agrado para o seu amigo peludo.
         </p>
         <Link href="/products">
           <Button size="lg" className="rounded-full px-8">
-            Start Shopping
+            Começar a Comprar
           </Button>
         </Link>
       </div>
@@ -73,7 +73,7 @@ export default function Cart() {
   return (
     <div className="min-h-screen py-12 bg-muted/30">
       <div className="container px-4 mx-auto">
-        <h1 className="font-display font-bold text-4xl mb-8">Shopping Cart</h1>
+        <h1 className="font-display font-bold text-4xl mb-8">Carrinho de Compras</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Cart Items */}
@@ -85,7 +85,7 @@ export default function Cart() {
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="bg-white p-4 rounded-2xl flex gap-4 shadow-sm border border-border/50"
+                  className="bg-white dark:bg-card p-4 rounded-2xl flex gap-4 shadow-sm border border-border/50"
                 >
                   <div className="w-24 h-24 bg-secondary/20 rounded-xl overflow-hidden flex-shrink-0">
                     <img 
@@ -101,7 +101,7 @@ export default function Cart() {
                         <h3 className="font-bold text-lg">{item.product.name}</h3>
                         <p className="text-sm text-muted-foreground">{item.product.category}</p>
                       </div>
-                      <p className="font-bold text-lg">${Number(item.product.price).toFixed(2)}</p>
+                      <p className="font-bold text-lg">R${Number(item.product.price).toFixed(2)}</p>
                     </div>
                     
                     <div className="flex justify-between items-center mt-4">
@@ -131,7 +131,7 @@ export default function Cart() {
                         className="text-destructive hover:text-destructive hover:bg-destructive/10"
                         onClick={() => removeFromCart(item.product.id)}
                       >
-                        <Trash2 className="h-4 w-4 mr-2" /> Remove
+                        <Trash2 className="h-4 w-4 mr-2" /> Remover
                       </Button>
                     </div>
                   </div>
@@ -142,22 +142,22 @@ export default function Cart() {
 
           {/* Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-white p-8 rounded-3xl shadow-lg border border-border/50 sticky top-24">
-              <h2 className="font-display font-bold text-2xl mb-6">Order Summary</h2>
+            <div className="bg-white dark:bg-card p-8 rounded-3xl shadow-lg border border-border/50 sticky top-24">
+              <h2 className="font-display font-bold text-2xl mb-6">Resumo do Pedido</h2>
               
               <div className="space-y-4 mb-6">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>R${total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Shipping</span>
-                  <span>Free</span>
+                  <span>Frete</span>
+                  <span>Grátis</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between font-bold text-xl text-primary">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>R${total.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -168,16 +168,16 @@ export default function Cart() {
               >
                 {createOrder.isPending ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Processing...
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Processando...
                   </>
                 ) : (
-                  "Proceed to Checkout"
+                  "Finalizar Compra"
                 )}
               </Button>
               
               {!user && (
                 <p className="text-xs text-center text-muted-foreground mt-4">
-                  You'll be asked to login or register to complete your order.
+                  Você precisará entrar ou se cadastrar para finalizar seu pedido.
                 </p>
               )}
             </div>
