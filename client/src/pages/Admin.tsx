@@ -1,10 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "wouter";
-import { useCreateProduct, useDeleteProduct, useProducts } from "@/hooks/use-products";
+import { useCreateProduct, useDeleteProduct, useProducts, useUpdateProduct } from "@/hooks/use-products";
 import { useOrders } from "@/hooks/use-orders";
 import { useBookings } from "@/hooks/use-bookings";
-import { insertProductSchema, type InsertProduct } from "@shared/schema";
+import { insertProductSchema, type InsertProduct, type Product } from "@shared/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -46,7 +46,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Trash2, Loader2, Package, ShoppingCart, Calendar } from "lucide-react";
+import { Plus, Trash2, Loader2, Package, ShoppingCart, Calendar, Edit2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Admin() {
@@ -64,13 +64,13 @@ export default function Admin() {
   return (
     <div className="min-h-screen bg-muted/20 p-8">
       <div className="container mx-auto">
-        <h1 className="font-display font-bold text-3xl mb-8">Admin Dashboard</h1>
+        <h1 className="font-display font-bold text-3xl mb-8">Painel Administrativo</h1>
         
         <Tabs defaultValue="products" className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8">
-            <TabsTrigger value="products">Products</TabsTrigger>
-            <TabsTrigger value="orders">Orders</TabsTrigger>
-            <TabsTrigger value="bookings">Bookings</TabsTrigger>
+            <TabsTrigger value="products">Produtos</TabsTrigger>
+            <TabsTrigger value="orders">Pedidos</TabsTrigger>
+            <TabsTrigger value="bookings">Agendamentos</TabsTrigger>
           </TabsList>
           
           <TabsContent value="products">
@@ -93,8 +93,10 @@ export default function Admin() {
 function ProductsManager() {
   const { data: products, isLoading } = useProducts();
   const createProduct = useCreateProduct();
+  const updateProduct = useUpdateProduct();
   const deleteProduct = useDeleteProduct();
   const { toast } = useToast();
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
   const form = useForm<InsertProduct>({
     resolver: zodResolver(insertProductSchema),
@@ -107,52 +109,78 @@ function ProductsManager() {
     },
   });
 
+  const onEdit = (product: Product) => {
+    setEditingProduct(product);
+    form.reset({
+      name: product.name,
+      description: product.description,
+      category: product.category,
+      price: product.price,
+      imageUrl: product.imageUrl,
+    });
+  };
+
   const onSubmit = async (data: InsertProduct) => {
     try {
-      await createProduct.mutateAsync(data);
-      toast({ title: "Product Created" });
+      if (editingProduct) {
+        await updateProduct.mutateAsync({ id: editingProduct.id, data });
+        toast({ title: "Produto Atualizado" });
+      } else {
+        await createProduct.mutateAsync(data);
+        toast({ title: "Produto Criado" });
+      }
       form.reset();
+      setEditingProduct(null);
     } catch (e) {
-      toast({ title: "Error", variant: "destructive" });
+      toast({ title: "Erro", variant: "destructive" });
     }
   };
 
   const handleDelete = async (id: number) => {
-    if (confirm("Are you sure?")) {
+    if (confirm("Tem certeza que deseja excluir este produto?")) {
       await deleteProduct.mutateAsync(id);
-      toast({ title: "Product Deleted" });
+      toast({ title: "Produto Excluído" });
     }
   };
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Products Management</CardTitle>
-        <Dialog>
+        <CardTitle>Gerenciamento de Produtos</CardTitle>
+        <Dialog onOpenChange={(open) => !open && setEditingProduct(null)}>
           <DialogTrigger asChild>
-            <Button size="sm"><Plus className="w-4 h-4 mr-2" /> Add Product</Button>
+            <Button size="sm"><Plus className="w-4 h-4 mr-2" /> Adicionar Produto</Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader><DialogTitle>Add New Product</DialogTitle></DialogHeader>
+            <DialogHeader><DialogTitle>{editingProduct ? "Editar Produto" : "Adicionar Novo Produto"}</DialogTitle></DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
-                  <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Nome</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="category" render={({ field }) => (
-                  <FormItem><FormLabel>Category</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Categoria</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="price" render={({ field }) => (
-                  <FormItem><FormLabel>Price</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Preço</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="imageUrl" render={({ field }) => (
-                  <FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem>
+                    <FormLabel>URL da Imagem</FormLabel>
+                    <FormControl><Input {...field} placeholder="https://..." /></FormControl>
+                    <FormMessage />
+                    {field.value && (
+                      <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border">
+                        <img src={field.value} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                    )}
+                  </FormItem>
                 )} />
                 <FormField control={form.control} name="description" render={({ field }) => (
-                  <FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                  <FormItem><FormLabel>Descrição</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
-                <Button type="submit" className="w-full" disabled={createProduct.isPending}>
-                  {createProduct.isPending ? "Creating..." : "Create Product"}
+                <Button type="submit" className="w-full" disabled={createProduct.isPending || updateProduct.isPending}>
+                  {(createProduct.isPending || updateProduct.isPending) ? "Salvando..." : (editingProduct ? "Atualizar Produto" : "Criar Produto")}
                 </Button>
               </form>
             </Form>
@@ -164,11 +192,11 @@ function ProductsManager() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Image</TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Price</TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead>Imagem</TableHead>
+                <TableHead>Nome</TableHead>
+                <TableHead>Categoria</TableHead>
+                <TableHead>Preço</TableHead>
+                <TableHead>Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -177,8 +205,49 @@ function ProductsManager() {
                   <TableCell><img src={p.imageUrl} alt={p.name} className="w-10 h-10 object-cover rounded" /></TableCell>
                   <TableCell>{p.name}</TableCell>
                   <TableCell>{p.category}</TableCell>
-                  <TableCell>${p.price}</TableCell>
-                  <TableCell>
+                  <TableCell>R${p.price}</TableCell>
+                  <TableCell className="flex gap-2">
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button variant="ghost" size="icon" onClick={() => onEdit(p)}>
+                          <Edit2 className="w-4 h-4 text-primary" />
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader><DialogTitle>Editar Produto</DialogTitle></DialogHeader>
+                        <Form {...form}>
+                          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                            <FormField control={form.control} name="name" render={({ field }) => (
+                              <FormItem><FormLabel>Nome</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField control={form.control} name="category" render={({ field }) => (
+                              <FormItem><FormLabel>Categoria</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField control={form.control} name="price" render={({ field }) => (
+                              <FormItem><FormLabel>Preço</FormLabel><FormControl><Input type="number" step="0.01" {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField control={form.control} name="imageUrl" render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>URL da Imagem</FormLabel>
+                                <FormControl><Input {...field} /></FormControl>
+                                <FormMessage />
+                                {field.value && (
+                                  <div className="mt-2 relative w-full h-32 rounded-lg overflow-hidden border">
+                                    <img src={field.value} alt="Preview" className="w-full h-full object-cover" />
+                                  </div>
+                                )}
+                              </FormItem>
+                            )} />
+                            <FormField control={form.control} name="description" render={({ field }) => (
+                              <FormItem><FormLabel>Descrição</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <Button type="submit" className="w-full" disabled={updateProduct.isPending}>
+                              {updateProduct.isPending ? "Salvando..." : "Atualizar Produto"}
+                            </Button>
+                          </form>
+                        </Form>
+                      </DialogContent>
+                    </Dialog>
                     <Button variant="ghost" size="icon" onClick={() => handleDelete(p.id)}>
                       <Trash2 className="w-4 h-4 text-destructive" />
                     </Button>
@@ -199,7 +268,7 @@ function OrdersManager() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Orders</CardTitle>
+        <CardTitle>Pedidos Recentes</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? <Loader2 className="animate-spin" /> : (
@@ -209,19 +278,19 @@ function OrdersManager() {
                 <TableHead>ID</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Total</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead>Data</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {orders?.map((o) => (
                 <TableRow key={o.id}>
                   <TableCell>#{o.id}</TableCell>
-                  <TableCell className="capitalize">{o.status}</TableCell>
-                  <TableCell>${o.total}</TableCell>
+                  <TableCell className="capitalize">{o.status === "pending" ? "Pendente" : o.status}</TableCell>
+                  <TableCell>R${o.total}</TableCell>
                   <TableCell>{new Date(o.createdAt || "").toLocaleDateString()}</TableCell>
                 </TableRow>
               ))}
-              {orders?.length === 0 && <TableRow><TableCell colSpan={4} className="text-center">No orders yet</TableCell></TableRow>}
+              {orders?.length === 0 && <TableRow><TableCell colSpan={4} className="text-center">Nenhum pedido ainda</TableCell></TableRow>}
             </TableBody>
           </Table>
         )}
@@ -236,18 +305,18 @@ function BookingsManager() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Service Bookings</CardTitle>
+        <CardTitle>Agendamentos de Serviços</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? <Loader2 className="animate-spin" /> : (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Pet Name</TableHead>
-                <TableHead>Service ID</TableHead>
-                <TableHead>Date</TableHead>
+                <TableHead>Nome do Pet</TableHead>
+                <TableHead>Serviço</TableHead>
+                <TableHead>Data</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Phone</TableHead>
+                <TableHead>Telefone</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -256,11 +325,11 @@ function BookingsManager() {
                   <TableCell>{b.petName}</TableCell>
                   <TableCell>{b.serviceId}</TableCell>
                   <TableCell>{new Date(b.date).toLocaleDateString()}</TableCell>
-                  <TableCell className="capitalize">{b.status}</TableCell>
+                  <TableCell className="capitalize">{b.status === "pending" ? "Pendente" : b.status}</TableCell>
                   <TableCell>{b.contactPhone}</TableCell>
                 </TableRow>
               ))}
-              {bookings?.length === 0 && <TableRow><TableCell colSpan={5} className="text-center">No bookings yet</TableCell></TableRow>}
+              {bookings?.length === 0 && <TableRow><TableCell colSpan={5} className="text-center">Nenhum agendamento ainda</TableCell></TableRow>}
             </TableBody>
           </Table>
         )}

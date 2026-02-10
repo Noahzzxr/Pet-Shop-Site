@@ -29,24 +29,28 @@ function Router() {
   );
 }
 
+import { ThemeProvider } from "@/hooks/use-theme";
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <div className="flex flex-col min-h-screen font-sans">
-          <Navigation />
-          <main className="flex-grow">
-            <Router />
-          </main>
-          <footer className="bg-muted py-8 text-center text-sm text-muted-foreground">
-            <div className="container mx-auto px-4">
-              <p>© 2024 PetShop. All rights reserved.</p>
-              <p className="mt-2">Made with love for pets.</p>
-            </div>
-          </footer>
-        </div>
-        <Toaster />
-      </CartProvider>
+      <ThemeProvider defaultTheme="light" storageKey="orelha-theme">
+        <CartProvider>
+          <div className="flex flex-col min-h-screen font-sans">
+            <Navigation />
+            <main className="flex-grow">
+              <Router />
+            </main>
+            <footer className="bg-muted py-8 text-center text-sm text-muted-foreground">
+              <div className="container mx-auto px-4">
+                <p>© 2024 Orelha. Todos os direitos reservados.</p>
+                <p className="mt-2">Feito com amor para pets.</p>
+              </div>
+            </footer>
+          </div>
+          <Toaster />
+        </CartProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

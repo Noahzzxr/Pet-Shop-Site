@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 
+import { ThemeToggle } from "./ThemeToggle";
+
 export function Navigation() {
   const [location] = useLocation();
   const { itemCount } = useCart();
@@ -23,10 +25,10 @@ export function Navigation() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const links = [
-    { href: "/", label: "Home" },
-    { href: "/products", label: "Products" },
-    { href: "/services", label: "Services" },
-    { href: "/contact", label: "Contact" },
+    { href: "/", label: "Início" },
+    { href: "/products", label: "Produtos" },
+    { href: "/services", label: "Serviços" },
+    { href: "/contact", label: "Contato" },
   ];
 
   const handleLogout = () => {
@@ -69,7 +71,7 @@ export function Navigation() {
           <div className="bg-primary p-2 rounded-xl text-primary-foreground">
             <PawPrint className="h-5 w-5" />
           </div>
-          <span className="font-display font-bold text-xl tracking-tight">PetShop</span>
+          <span className="font-display font-bold text-xl tracking-tight">Orelha</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -78,6 +80,7 @@ export function Navigation() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <ThemeToggle />
           <Link href="/cart">
             <Button variant="ghost" size="icon" className="hover:bg-primary/10 hover:text-primary relative">
               <ShoppingCart className="h-5 w-5" />
@@ -102,13 +105,13 @@ export function Navigation() {
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout} className="text-red-500 cursor-pointer">
                   <LogOut className="mr-2 h-4 w-4" />
-                  Logout
+                  Sair
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Link href="/auth">
-              <Button size="sm" className="hidden md:flex">Sign In</Button>
+              <Button size="sm" className="hidden md:flex">Entrar</Button>
             </Link>
           )}
 

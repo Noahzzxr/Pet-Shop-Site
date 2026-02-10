@@ -17,23 +17,23 @@ export default function Home() {
               className="lg:w-1/2 text-center lg:text-left"
             >
               <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-medium text-sm mb-6">
-                #1 Pet Shop in Town
+                #1 Pet Shop da Cidade
               </span>
               <h1 className="font-display font-bold text-5xl lg:text-7xl leading-tight mb-6 text-foreground">
-                Your Pet Deserves the <span className="text-primary">Best</span>
+                Seu Pet Merece o <span className="text-primary">Melhor</span>
               </h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Premium food, toys, and professional grooming services. Everything you need to keep your furry friend happy and healthy.
+                Rações premium, brinquedos e serviços de banho e tosa profissionais. Tudo o que você precisa para manter seu amigo peludo feliz e saudável.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <Link href="/products">
                   <Button size="lg" className="rounded-full px-8 text-lg h-14 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1">
-                    Shop Products <ArrowRight className="ml-2 h-5 w-5" />
+                    Ver Produtos <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
                 <Link href="/services">
                   <Button variant="outline" size="lg" className="rounded-full px-8 text-lg h-14 bg-white hover:bg-white/80 border-2">
-                    Book Service
+                    Agendar Serviço
                   </Button>
                 </Link>
               </div>
@@ -49,7 +49,7 @@ export default function Home() {
                 {/* Unsplash image: happy dog */}
                 <img 
                   src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=800&q=80" 
-                  alt="Happy Dog" 
+                  alt="Cachorro Feliz" 
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -60,13 +60,13 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-card/50">
         <div className="container px-4 mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { icon: Truck, title: "Fast Delivery", text: "Same day delivery for orders placed before 2pm." },
-              { icon: ShieldCheck, title: "Quality Guarantee", text: "We only stock products from trusted, premium brands." },
-              { icon: Heart, title: "Loving Care", text: "Our groomers and vets treat your pets like family." },
+              { icon: Truck, title: "Entrega Rápida", text: "Entrega no mesmo dia para pedidos feitos até as 14h." },
+              { icon: ShieldCheck, title: "Garantia de Qualidade", text: "Trabalhamos apenas com produtos de marcas premium e confiáveis." },
+              { icon: Heart, title: "Cuidado com Amor", text: "Nossos profissionais tratam seus pets como se fossem da família." },
             ].map((feature, i) => (
               <motion.div 
                 key={i}
@@ -74,9 +74,9 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-secondary/30 p-8 rounded-3xl text-center hover:bg-secondary/50 transition-colors"
+                className="bg-secondary/30 dark:bg-card p-8 rounded-3xl text-center hover:bg-secondary/50 transition-colors border border-transparent dark:border-border"
               >
-                <div className="bg-white p-4 rounded-2xl w-16 h-16 mx-auto mb-6 flex items-center justify-center shadow-sm text-primary">
+                <div className="bg-white dark:bg-muted p-4 rounded-2xl w-16 h-16 mx-auto mb-6 flex items-center justify-center shadow-sm text-primary">
                   <feature.icon className="w-8 h-8" />
                 </div>
                 <h3 className="font-display font-bold text-xl mb-3">{feature.title}</h3>
@@ -93,13 +93,13 @@ export default function Home() {
           <div className="bg-primary rounded-[3rem] p-12 lg:p-20 text-white relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
               <div className="max-w-xl">
-                <h2 className="font-display font-bold text-4xl lg:text-5xl mb-6">First time grooming? Get 20% Off!</h2>
+                <h2 className="font-display font-bold text-4xl lg:text-5xl mb-6">Primeira vez? Ganhe 20% de Desconto!</h2>
                 <p className="text-primary-foreground/80 text-lg mb-8">
-                  Book your first grooming session with us and receive a special discount. Treat your pet to a spa day.
+                  Agende sua primeira sessão de banho e tosa conosco e receba um desconto especial. Trate seu pet com um dia de spa.
                 </p>
                 <Link href="/services">
                   <Button size="lg" variant="secondary" className="rounded-full px-8 font-bold text-primary">
-                    Book Appointment
+                    Agendar Agora
                   </Button>
                 </Link>
               </div>
@@ -107,7 +107,7 @@ export default function Home() {
                 {/* Unsplash image: cat grooming */}
                 <img 
                   src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=500&q=80" 
-                  alt="Cat Grooming" 
+                  alt="Gato no Banho" 
                   className="rounded-2xl shadow-lg rotate-6 hover:rotate-0 transition-transform duration-300 w-80"
                 />
               </div>
