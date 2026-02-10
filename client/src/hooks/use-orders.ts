@@ -1,0 +1,32 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api, type checkoutSchema } from "@shared/routes";
+import { z } from "zod";
+
+export function useOrders() {
+  return useQuery({
+    queryKey: [api.orders.list.path],
+    queryFn: async () => {
+      const res = await fetch(api.orders.list.path);
+      if (!res.ok) throw new Error("Failed to fetch orders");
+      return api.orders.list.responses[200].parse(await res.json());
+    },
+  });
+}
+
+export function useCreateOrder() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (data: z.infer<typeof checkoutSchema>) => {
+      const res = await fetch(api.orders.create.path, {
+        method: api.orders.create.method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to create order");
+      return api.orders.create.responses[201].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.orders.list.path] });
+    },
+  });
+}
